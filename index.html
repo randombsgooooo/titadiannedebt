@@ -108,6 +108,8 @@ const loans = [
            ["2026-11-21",487.84,1],["2026-12-21",487.84,0],["2027-01-21",487.84,0],["2027-02-21",487.84,0]] },
   { name:"SLoan #2", principal:2500, rate:"4.45%", monthly:944.58, total:2833.75, paid:2833.75, remaining:0,
     sched:[["2026-10-07",944.58,1],["2026-11-07",944.58,1],["2026-12-07",944.59,1]] },
+  { name:"SLoan #3", principal:3000, rate:"&#8369;400.49 fee", monthly:1133.50, total:3400.49, paid:0, remaining:3400.49,
+    sched:[["2027-01-03",1133.50,0],["2027-02-03",1133.50,0],["2027-03-03",1133.49,0]] },
   { name:"SPayLater #1", principal:1612.03, rate:"3.95%", monthly:332.07, total:1992.45, paid:1660.35, remaining:332.10,
     sched:[["2026-08-15",332.07,1],["2026-09-15",332.07,1],["2026-10-15",332.07,1],["2026-11-15",332.07,1],
            ["2026-12-15",332.07,1],["2027-01-15",332.10,0]] },
@@ -140,7 +142,7 @@ document.getElementById("summary").innerHTML = `
     <div class="label" style="margin-top:4px;text-transform:none">${next?next.loan+" &middot; "+peso(next.amt):""}</div></div>`;
 
 // ---------- Due-date calendar ----------
-const codes = {"GLoan":"GL","SLoan #1":"SL1","SLoan #2":"SL2","SPayLater #1":"SP1","SPayLater Limit Xtra":"SPX","Cash Advance":"CA"};
+const codes = {"GLoan":"GL","SLoan #1":"SL1","SLoan #2":"SL2","SLoan #3":"SL3","SPayLater #1":"SP1","SPayLater Limit Xtra":"SPX","Cash Advance":"CA"};
 const events = {};
 loans.forEach(l => l.sched.forEach(p => {
   (events[p[0]] = events[p[0]] || []).push({loan:l.name, amt:p[1], paid:!!p[2]});
