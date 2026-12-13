@@ -117,8 +117,10 @@ const loans = [
     sched:[["2026-09-15",567.24,1],["2026-10-15",567.24,1],["2026-11-15",567.24,1],["2026-12-15",567.24,1],["2027-01-15",567.24,1],
            ["2027-02-15",567.24,0],["2027-03-15",567.24,0],["2027-04-15",567.24,0],["2027-05-15",567.24,0],["2027-06-15",567.24,0],
            ["2027-07-15",567.24,0],["2027-08-15",567.18,0]] },
-  { name:"Cash Advance", principal:500, rate:"&#8369;60.47 fee", monthly:186.82, total:560.47, paid:560.47, remaining:0,
-    sched:[["2026-10-15",186.83,1],["2026-11-15",186.83,1],["2026-12-15",186.81,1]] }
+  { name:"Cash Advance #1", principal:500, rate:"&#8369;60.47 fee", monthly:186.82, total:560.47, paid:560.47, remaining:0,
+    sched:[["2026-10-15",186.83,1],["2026-11-15",186.83,1],["2026-12-15",186.81,1]] },
+  { name:"Cash Advance #2", principal:2500, rate:"&#8369;301.15 fee", monthly:933.72, total:2801.15, paid:0, remaining:2801.15,
+    sched:[["2027-01-15",933.72,0],["2027-02-15",933.72,0],["2027-03-15",933.71,0]] }
 ];
 
 const peso = n => "\u20B1" + n.toLocaleString("en-PH",{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -142,7 +144,7 @@ document.getElementById("summary").innerHTML = `
     <div class="label" style="margin-top:4px;text-transform:none">${next?next.loan+" &middot; "+peso(next.amt):""}</div></div>`;
 
 // ---------- Due-date calendar ----------
-const codes = {"GLoan":"GL","SLoan #1":"SL1","SLoan #2":"SL2","SLoan #3":"SL3","SPayLater #1":"SP1","SPayLater Limit Xtra":"SPX","Cash Advance":"CA"};
+const codes = {"GLoan":"GL","SLoan #1":"SL1","SLoan #2":"SL2","SLoan #3":"SL3","SPayLater #1":"SP1","SPayLater Limit Xtra":"SPX","Cash Advance #1":"CA1","Cash Advance #2":"CA2"};
 const events = {};
 loans.forEach(l => l.sched.forEach(p => {
   (events[p[0]] = events[p[0]] || []).push({loan:l.name, amt:p[1], paid:!!p[2]});
